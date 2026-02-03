@@ -1,0 +1,32 @@
+{
+  "manifest_version": 2,
+  "name": "Focus Extension",
+  "version": "1.0.0",
+  "description": "A smart website blocker with LLM-powered reason validation",
+  "permissions": [
+    "storage",
+    "webRequest",
+    "webRequestBlocking",
+    "<all_urls>",
+    "tabs",
+    "notifications",
+    "alarms"
+  ],
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "browser_action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "48": "icons/icon-48.svg"
+    }
+  },
+  "icons": {
+    "48": "icons/icon-48.svg",
+    "96": "icons/icon-96.svg"
+  },
+  "web_accessible_resources": [
+    "block.html"
+  ]
+}
+

@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+web-ext-artifacts/
+*.xpi
+*.zip
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Environment variables (API keys, etc - never commit these!)
+.env
+
+# Temporary files
+tmp/
+temp/

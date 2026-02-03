@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focus — Pause</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --cream: #faf8f5;
+            --sage: #7d9a78;
+            --sage-light: #a8c4a2;
+            --rose: #c48b8b;
+            --text: #3d3d3d;
+            --text-muted: #888;
+            --border: #e5e0d8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 48px 40px;
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .icon-container {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-family: 'Crimson Pro', serif;
+            font-weight: 500;
+            font-size: 1.75rem;
+            margin-bottom: 8px;
+        }
+
+        .url {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .field {
+            margin-bottom: 20px;
+        }
+
+        .field.hidden {
+            display: none;
+        }
+
+        label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        textarea,
+        input {
+            width: 100%;
+            padding: 12px 14px;
+            background: var(--cream);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            color: var(--text);
+        }
+
+        textarea:focus,
+        input:focus {
+            outline: none;
+            border-color: var(--sage);
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: none;
+        }
+
+        .time-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .time-row input {
+            width: 80px;
+            text-align: center;
+        }
+
+        .time-row span {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        button {
+            padding: 14px 20px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-back {
+            background: var(--cream);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+        }
+
+        .btn-submit {
+            flex: 1;
+            background: var(--sage);
+            color: white;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        .loading p {
+            color: var(--text-muted);
+        }
+
+        .error {
+            display: none;
+            background: #fef2f2;
+            border: 1px solid var(--rose);
+            border-radius: 10px;
+            padding: 14px;
+            margin-top: 20px;
+            color: var(--rose);
+            font-size: 0.9rem;
+        }
+
+        .quote {
+            text-align: center;
+            margin-top: 28px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-family: 'Crimson Pro', serif;
+            font-style: italic;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <div class="header">
+            <div class="icon-container">&#128031;</div>
+            <h1>Pause</h1>
+            <p class="url" id="blockedUrl">...</p>
+        </div>
+
+        <form id="reasonForm">
+            <div id="dailyGoalSection" class="field hidden">
+                <label>Today's focus</label>
+                <input type="text" id="dailyGoal" name="dailyGoal" placeholder="What are you working on today?" />
+            </div>
+
+            <div class="field">
+                <label>Why do you need access?</label>
+                <textarea id="reason" name="reason" placeholder="I need to..." required></textarea>
+            </div>
+
+            <div class="field">
+                <label>Time needed</label>
+                <div class="time-row">
+                    <input type="number" id="lockTime" name="lockTime" min="1" max="120" value="15" required />
+                    <span>minutes</span>
+                </div>
+            </div>
+
+            <div class="buttons">
+                <button type="button" class="btn-back" onclick="history.back()">Back</button>
+                <button type="submit" class="btn-submit">Request</button>
+            </div>
+        </form>
+
+        <div id="loading" class="loading">
+            <p>Checking...</p>
+        </div>
+
+        <div id="error" class="error">
+            <span id="errorText"></span>
+        </div>
+
+        <div class="quote">
+            "Between stimulus and response there is a space."
+        </div>
+    </div>
+
+    <script src="block.js"></script>
+</body>
+
+</html>
